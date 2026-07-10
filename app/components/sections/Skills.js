@@ -5,7 +5,7 @@ import {
   SiFirebase, SiFlask, SiGithub, SiGo, SiHtml5, SiJavascript,
   SiLaravel, SiMongodb, SiMui, SiMysql, SiNestjs, SiNextdotjs,
   SiNodedotjs, SiPhp, SiPostgresql, SiPostman, SiPython, SiReact,
-  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi,
+  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare,
 } from 'react-icons/si';
 import { FaBitbucket, FaGitlab, FaJava, FaJenkins, FaVuejs } from 'react-icons/fa';
 import { BsWindows } from "react-icons/bs";    
@@ -24,6 +24,7 @@ const categories = [
       { name: 'Material UI', icon: <SiMui />, color: 'text-blue-400' },
       { name: 'Angular', icon: <SiAngular />, color: 'text-red-500' },
       { name: 'Vue.js', icon: <FaVuejs />, color: 'text-green-500' },
+      { name: 'Astro', icon: <SiAstro />, color: 'text-orange-500' },
     ],
   },
   {
@@ -65,6 +66,7 @@ const categories = [
       { name: 'Argo', icon: <SiArgo />, color: 'text-blue-500' },
       { name: 'DBeaver', icon: <SiDbeaver />, color: 'text-green-500' },
       { name: 'Grafana', icon: <SiGrafana />, color: 'text-orange-500' },
+      { name: 'Cloudflare', icon: <SiCloudflare />, color: 'text-orange-500' },
     ],
   },
   {

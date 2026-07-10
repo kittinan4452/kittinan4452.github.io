@@ -1,6 +1,6 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { Briefcase, Code, Award, Cpu, Calendar, Home, X, Wallet } from 'lucide-react';
+import { Briefcase, Code, Award, Cpu, Calendar, Home, X, Wallet, Terminal } from 'lucide-react';
 import { CardImage, ModalImage } from '../ui/ImageWithSkeleton';
 
 const projects = [
@@ -80,6 +80,17 @@ const projects = [
     icon: <Code className="w-4 h-4" />,
     tag: 'Frontend',
     tagStyle: { background: 'rgba(99,102,241,0.15)', color: '#a5b4fc' },
+  },
+  {
+    id: 8,
+    title: 'DevOps Zero to Hero',
+    company: 'Personal Project',
+    image: '/image/devops-zero-to-hero/Screenshot From 2026-07-10 17-33-37.png',
+    description:
+      'เว็บ learning path สำหรับ DevOps และ DevSecOps ตั้งแต่เริ่มต้นจนถึงระดับมืออาชีพ — ทฤษฎี + labs ลงมือทำจริง (Linux, Docker, Kubernetes, CI/CD).',
+    icon: <Terminal className="w-4 h-4" />,
+    tag: 'Docs / DevOps',
+    tagStyle: { background: 'rgba(139,92,246,0.15)', color: '#c4b5fd' },
   },
 ];
 
@@ -298,6 +309,38 @@ const modalContent = {
           className="px-5 py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white font-mono text-sm transition-colors"
         >
           GitHub
+        </a>
+      </div>
+    </div>
+  ),
+  8: (
+    <div className="space-y-8">
+      {[
+        {
+          file: 'Screenshot From 2026-07-10 17-33-37.png',
+          desc: 'หน้าแรก — learning path สำหรับ DevOps และ DevSecOps ตั้งแต่เริ่มต้นจนถึงระดับมืออาชีพ พร้อมรายการ Topics ทั้งหมด (Linux, Docker, Kubernetes, CI/CD) แยกตามระดับความยาก และมีช่องค้นหา (Ctrl K)',
+        },
+        {
+          file: 'Screenshot From 2026-07-10 17-33-53.png',
+          desc: 'หน้าเนื้อหาแบบ docs — Linux Fundamentals อธิบาย Filesystem Structure, คำสั่งที่ใช้บ่อย และ labs ลงมือทำจริง พร้อม sidebar นำทางระหว่างหัวข้อ (Linux, Docker, Podman, Kubernetes, CI/CD)',
+        },
+      ].map(({ file, desc }, i) => (
+        <div key={i} className="flex flex-col items-center gap-3">
+          <ModalImage
+            src={`/image/devops-zero-to-hero/${encodeURIComponent(file)}`}
+            alt={`DevOps Zero to Hero ${i + 1}`}
+          />
+          <p className="font-mono text-sm text-gray-400 text-center">{desc}</p>
+        </div>
+      ))}
+      <div className="flex justify-center pt-2">
+        <a
+          href="https://devops-zero-to-hero.kittinan-ku.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-5 py-2.5 rounded-lg bg-violet-700 hover:bg-violet-600 text-white font-mono text-sm transition-colors"
+        >
+          View Live →
         </a>
       </div>
     </div>
