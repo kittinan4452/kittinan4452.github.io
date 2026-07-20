@@ -5,7 +5,7 @@ import {
   SiFirebase, SiFlask, SiGithub, SiGo, SiHtml5, SiJavascript,
   SiLaravel, SiMongodb, SiMui, SiMysql, SiNestjs, SiNextdotjs,
   SiNodedotjs, SiPhp, SiPostgresql, SiPostman, SiPython, SiReact,
-  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare,
+  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare, SiZod, SiSupabase,
 } from 'react-icons/si';
 import { FaBitbucket, FaGitlab, FaJava, FaJenkins, FaVuejs } from 'react-icons/fa';
 import { BsWindows } from "react-icons/bs";    
@@ -40,6 +40,7 @@ const categories = [
       { name: 'Golang', icon: <SiGo />, color: 'text-cyan-400' },
       { name: 'NestJS', icon: <SiNestjs />, color: 'text-red-500' },
       { name: 'FastAPI', icon: <SiFastapi />, color: 'text-green-500' },
+      { name: 'Zod', icon: <SiZod />, color: 'text-blue-500' },
     ],
   },
   {
@@ -49,6 +50,7 @@ const categories = [
       { name: 'Firebase', icon: <SiFirebase />, color: 'text-yellow-500' },
       { name: 'PostgreSQL', icon: <SiPostgresql />, color: 'text-blue-400' },
       { name: 'MongoDB', icon: <SiMongodb />, color: 'text-green-500' },
+      { name: 'Supabase', icon: <SiSupabase />, color: 'text-green-500' },
     ],
   },
   {
