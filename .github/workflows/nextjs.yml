@@ -91,3 +91,51 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Notify Discord about the overall result (catches build failures too)
+  notify:
+    runs-on: ubuntu-latest
+    needs: [build, deploy]
+    if: always()
+    steps:
+      - name: Notify Discord (success)
+        if: needs.build.result == 'success' && needs.deploy.result == 'success'
+        run: |
+          curl -H "Content-Type: application/json" \
+            -d '{
+              "username": "KITT",
+              "embeds": [{
+                "title": "✅ Deploy สำเร็จ",
+                "description": "เว็บไซต์ deploy ขึ้น GitHub Pages เรียบร้อยแล้ว 🎉",
+                "url": "${{ github.server_url }}/${{ github.repository }}",
+                "color": 3066993,
+                "fields": [
+                  { "name": "Repository", "value": "${{ github.repository }}", "inline": true },
+                  { "name": "Branch", "value": "${{ github.ref_name }}", "inline": true },
+                  { "name": "Commit", "value": "[`${{ github.sha }}`](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})", "inline": false }
+                ]
+              }]
+            }' \
+            "${{ secrets.DISCORD_WEBHOOK }}"
+
+      - name: Notify Discord (failure)
+        if: needs.build.result != 'success' || needs.deploy.result != 'success'
+        run: |
+          curl -H "Content-Type: application/json" \
+            -d '{
+              "username": "KITT",
+              "embeds": [{
+                "title": "❌ Deploy ล้มเหลว",
+                "description": "การ deploy ไม่สำเร็จ ตรวจสอบ log ได้ที่ Actions",
+                "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+                "color": 15158332,
+                "fields": [
+                  { "name": "Repository", "value": "${{ github.repository }}", "inline": true },
+                  { "name": "Branch", "value": "${{ github.ref_name }}", "inline": true },
+                  { "name": "Build", "value": "${{ needs.build.result }}", "inline": true },
+                  { "name": "Deploy", "value": "${{ needs.deploy.result }}", "inline": true },
+                  { "name": "Run", "value": "[ดู log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})", "inline": false }
+                ]
+              }]
+            }' \
+            "${{ secrets.DISCORD_WEBHOOK }}"
