@@ -5,7 +5,7 @@ import {
   SiFirebase, SiFlask, SiGithub, SiGo, SiHtml5, SiJavascript,
   SiLaravel, SiMongodb, SiMui, SiMysql, SiNestjs, SiNextdotjs,
   SiNodedotjs, SiPhp, SiPostgresql, SiPostman, SiPython, SiReact,
-  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare, SiZod, SiSupabase,
+  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare, SiZod, SiSupabase, SiProxmox,
 } from 'react-icons/si';
 import { FaBitbucket, FaGitlab, FaJava, FaJenkins, FaVuejs } from 'react-icons/fa';
 import { BsWindows } from "react-icons/bs";    
@@ -58,6 +58,7 @@ const categories = [
     skills: [
       { name: 'Docker', icon: <SiDocker />, color: 'text-blue-500' },
       { name: 'Kubernetes', icon: <SiKubernetes />, color: 'text-blue-500' },
+      { name: 'Proxmox', icon: <SiProxmox />, color: 'text-orange-500' },
       { name: 'Postman', icon: <SiPostman />, color: 'text-orange-500' },
       { name: 'Dialogflow', icon: <SiDialogflow />, color: 'text-orange-400' },
       { name: 'GitHub', icon: <SiGithub />, color: 'text-gray-700 dark:text-white' },
