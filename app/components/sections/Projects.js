@@ -10,7 +10,7 @@ const projects = [
     company: 'PlaySmart IoT & Systems',
     image: '/image/Internship/playsmart.jpg',
     description:
-      'IoT system design and installation. Assisted in writing a book on IoT development with ESP32 and MicroPython.',
+      'IoT system design and installation with ESP32, MQTT, LoRa and real-time dashboards. TA for an IoT training course by the Institute for Skill Development, and assisted in writing a book on ESP32 with MicroPython.',
     icon: <Briefcase className="w-4 h-4" />,
     tag: 'Internship',
     tagStyle: { background: 'rgba(59,130,246,0.15)', color: '#93c5fd' },
@@ -116,6 +116,22 @@ const modalContent = {
         >
           Order Book
         </a>
+      </div>
+      <div className="flex flex-col items-center gap-4">
+        <p className="font-mono text-sm text-gray-400 text-center">
+          Teaching Assistant (TA) for the &ldquo;IoT System Design and Installation&rdquo; training course
+          organized by the Institute for Skill Development (สถาบันพัฒนาฝีมือแรงงาน).
+        </p>
+      </div>
+      <div className="flex flex-col items-center gap-3">
+        <p className="font-mono text-sm text-gray-400 text-center">Technologies practiced during the internship:</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          {['ESP32', 'MQTT', 'SSE', 'WebSocket', 'LoRa', 'Flask API', 'Firebase', 'MongoDB', 'MySQL', 'Grafana', 'InfluxDB'].map((t) => (
+            <span key={t} className="px-3 py-1 rounded-full font-mono text-xs bg-blue-500/15 text-blue-300">
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   ),

@@ -6,9 +6,12 @@ import {
   SiLaravel, SiMongodb, SiMui, SiMysql, SiNestjs, SiNextdotjs,
   SiNodedotjs, SiPhp, SiPostgresql, SiPostman, SiPython, SiReact,
   SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare, SiZod, SiSupabase, SiProxmox,
+  SiEspressif, SiMicropython, SiArduino, SiRaspberrypi, SiMqtt, SiNodered,
+  SiInfluxdb, SiSocketdotio,
 } from 'react-icons/si';
-import { FaBitbucket, FaGitlab, FaJava, FaJenkins, FaVuejs } from 'react-icons/fa';
-import { BsWindows } from "react-icons/bs";    
+import { FaBitbucket, FaCamera, FaGitlab, FaJava, FaJenkins, FaVuejs } from 'react-icons/fa';
+import { BsWindows } from "react-icons/bs";
+import { TbAntenna, TbBroadcast } from "react-icons/tb";    
 const categories = [
   {
     title: 'Frontend',
@@ -51,6 +54,7 @@ const categories = [
       { name: 'PostgreSQL', icon: <SiPostgresql />, color: 'text-blue-400' },
       { name: 'MongoDB', icon: <SiMongodb />, color: 'text-green-500' },
       { name: 'Supabase', icon: <SiSupabase />, color: 'text-green-500' },
+      { name: 'InfluxDB', icon: <SiInfluxdb />, color: 'text-purple-400' },
     ],
   },
   {
@@ -70,6 +74,21 @@ const categories = [
       { name: 'DBeaver', icon: <SiDbeaver />, color: 'text-green-500' },
       { name: 'Grafana', icon: <SiGrafana />, color: 'text-orange-500' },
       { name: 'Cloudflare', icon: <SiCloudflare />, color: 'text-orange-500' },
+    ],
+  },
+  {
+    title: 'IoT',
+    skills: [
+      { name: 'ESP32', icon: <SiEspressif />, color: 'text-red-500' },
+      { name: 'ESP32-CAM', icon: <FaCamera />, color: 'text-red-400' },
+      { name: 'MicroPython', icon: <SiMicropython />, color: 'text-gray-700 dark:text-white' },
+      { name: 'Arduino', icon: <SiArduino />, color: 'text-teal-500' },
+      { name: 'Raspberry Pi', icon: <SiRaspberrypi />, color: 'text-pink-600' },
+      { name: 'MQTT', icon: <SiMqtt />, color: 'text-purple-500' },
+      { name: 'LoRa', icon: <TbAntenna />, color: 'text-sky-500' },
+      { name: 'WebSocket', icon: <SiSocketdotio />, color: 'text-gray-700 dark:text-white' },
+      { name: 'SSE', icon: <TbBroadcast />, color: 'text-emerald-500' },
+      { name: 'Node-RED', icon: <SiNodered />, color: 'text-red-700' },
     ],
   },
   {
