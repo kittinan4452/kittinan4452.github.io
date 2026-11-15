@@ -14,7 +14,7 @@ const jobs = [
   },
   {
     role: 'Full Stack Developer',
-    company: 'ซีเจเค ชัยรักษ์',
+    company: 'CJK Chairak Co., Ltd.',
     period: 'Mar 2025 – Sep 2025',
     type: 'Full-time',
     location: 'Roi Et · On-site',
