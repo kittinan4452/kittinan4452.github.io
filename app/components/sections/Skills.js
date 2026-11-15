@@ -5,13 +5,13 @@ import {
   SiFirebase, SiFlask, SiGithub, SiGo, SiHtml5, SiJavascript,
   SiLaravel, SiMongodb, SiMui, SiMysql, SiNestjs, SiNextdotjs,
   SiNodedotjs, SiPhp, SiPostgresql, SiPostman, SiPython, SiReact,
-  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare, SiZod, SiSupabase, SiProxmox,
+  SiTailwindcss, SiTypescript, SiUbuntu, SiWireshark, SiKubernetes,  SiFedora, SiLinuxmint ,SiArgo ,SiDbeaver ,SiGrafana ,SiFastapi, SiAstro, SiCloudflare, SiZod, SiSupabase, SiProxmox, SiPodman,
   SiEspressif, SiMicropython, SiArduino, SiRaspberrypi, SiMqtt, SiNodered,
-  SiInfluxdb, SiSocketdotio,
+  SiInfluxdb, SiSocketdotio, SiOpencv, SiGooglegemini, SiClaude, SiOpenai,
 } from 'react-icons/si';
 import { FaBitbucket, FaCamera, FaGitlab, FaJava, FaJenkins, FaVuejs } from 'react-icons/fa';
 import { BsWindows } from "react-icons/bs";
-import { TbAntenna, TbBroadcast } from "react-icons/tb";    
+import { TbAntenna, TbBroadcast, TbBrain, TbScan, TbTerminal2, TbRoute, TbRocket } from "react-icons/tb";    
 const categories = [
   {
     title: 'Frontend',
@@ -62,9 +62,9 @@ const categories = [
     skills: [
       { name: 'Docker', icon: <SiDocker />, color: 'text-blue-500' },
       { name: 'Kubernetes', icon: <SiKubernetes />, color: 'text-blue-500' },
+      { name: 'Podman', icon: <SiPodman />, color: 'text-purple-500' },
       { name: 'Proxmox', icon: <SiProxmox />, color: 'text-orange-500' },
       { name: 'Postman', icon: <SiPostman />, color: 'text-orange-500' },
-      { name: 'Dialogflow', icon: <SiDialogflow />, color: 'text-orange-400' },
       { name: 'GitHub', icon: <SiGithub />, color: 'text-gray-700 dark:text-white' },
       { name: 'GitLab', icon: <FaGitlab />, color: 'text-orange-500' },
       { name: 'Jenkins', icon: <FaJenkins />, color: 'text-red-500' },
@@ -92,6 +92,21 @@ const categories = [
     ],
   },
   {
+    title: 'AI',
+    skills: [
+      { group: 'Building with AI', name: 'YOLOv8', icon: <TbScan />, color: 'text-indigo-500' },
+      { group: 'Building with AI', name: 'OpenCV', icon: <SiOpencv />, color: 'text-green-500' },
+      { group: 'Building with AI', name: 'Gemini', icon: <SiGooglegemini />, color: 'text-blue-500' },
+      { group: 'Building with AI', name: 'DeepSeek', icon: <TbBrain />, color: 'text-blue-600' },
+      { group: 'Building with AI', name: 'OpenRouter', icon: <TbRoute />, color: 'text-violet-500' },
+      { group: 'Building with AI', name: 'Dialogflow', icon: <SiDialogflow />, color: 'text-orange-400' },
+      { group: 'Coding with AI', name: 'Claude Code', icon: <SiClaude />, color: 'text-orange-500' },
+      { group: 'Coding with AI', name: 'Codex', icon: <SiOpenai />, color: 'text-gray-700 dark:text-white' },
+      { group: 'Coding with AI', name: 'OpenCode', icon: <TbTerminal2 />, color: 'text-gray-700 dark:text-white' },
+      { group: 'Coding with AI', name: 'Antigravity', icon: <TbRocket />, color: 'text-blue-500' },
+    ],
+  },
+  {
     title: 'OS',
     skills: [
       { name: 'Windows', icon: <BsWindows />, color: 'text-blue-500' },
@@ -105,6 +120,13 @@ const categories = [
 export default function Skills() {
   const [active, setActive] = useState('Frontend');
   const activeSkills = categories.find((c) => c.title === active)?.skills ?? [];
+  // Skills with a `group` field are shown under subheadings; others render as one grid.
+  const groups = activeSkills.some((s) => s.group)
+    ? [...new Set(activeSkills.map((s) => s.group))].map((name) => ({
+        name,
+        skills: activeSkills.filter((s) => s.group === name),
+      }))
+    : [{ name: null, skills: activeSkills }];
 
   return (
     <section id="skills" className="min-h-screen py-24 px-6" style={{ background: 'var(--bg-base)' }}>
@@ -157,30 +179,41 @@ export default function Skills() {
         </div>
 
         {/* Skills grid */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
-          {activeSkills.map((skill) => (
-            <div
-              key={skill.name}
-              className="group flex flex-col items-center p-4 rounded-xl transition-all duration-200 cursor-default"
-              style={{ border: '1px solid var(--border)', background: 'var(--bg-card)' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-hover)';
-                e.currentTarget.style.background = 'var(--bg-card-hover)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border)';
-                e.currentTarget.style.background = 'var(--bg-card)';
-              }}
-            >
-              <div className={`text-3xl mb-2.5 ${skill.color} transition-transform duration-200 group-hover:scale-110`}>
-                {skill.icon}
+        <div className="space-y-10">
+          {groups.map((group) => (
+            <div key={group.name ?? 'all'}>
+              {group.name && (
+                <p className="font-mono text-xs tracking-[0.2em] uppercase mb-4 text-red-500">
+                  {group.name}
+                </p>
+              )}
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
+                {group.skills.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="group flex flex-col items-center p-4 rounded-xl transition-all duration-200 cursor-default"
+                    style={{ border: '1px solid var(--border)', background: 'var(--bg-card)' }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--border-hover)';
+                      e.currentTarget.style.background = 'var(--bg-card-hover)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--border)';
+                      e.currentTarget.style.background = 'var(--bg-card)';
+                    }}
+                  >
+                    <div className={`text-3xl mb-2.5 ${skill.color} transition-transform duration-200 group-hover:scale-110`}>
+                      {skill.icon}
+                    </div>
+                    <span
+                      className="font-mono text-xs text-center leading-tight transition-colors duration-200 group-hover:text-red-500"
+                      style={{ color: 'var(--text-3)' }}
+                    >
+                      {skill.name}
+                    </span>
+                  </div>
+                ))}
               </div>
-              <span
-                className="font-mono text-xs text-center leading-tight transition-colors duration-200 group-hover:text-red-500"
-                style={{ color: 'var(--text-3)' }}
-              >
-                {skill.name}
-              </span>
             </div>
           ))}
         </div>

@@ -390,7 +390,7 @@ export default function Projects() {
   const active = projects.find((p) => p.id === activeModal);
 
   return (
-    <section id="experiences" className="min-h-screen py-24 px-6" style={{ background: 'var(--bg-alt)' }}>
+    <section id="experiences" className="min-h-screen py-24 px-6" style={{ background: 'var(--bg-base)' }}>
       <div className="max-w-6xl mx-auto">
         {/* Section heading */}
         <div className="text-center mb-16">

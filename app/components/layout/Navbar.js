@@ -1,13 +1,14 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Home, Code, Layers, Briefcase, Menu, X, Moon, Sun } from 'lucide-react';
+import { Home, Code, Layers, Briefcase, FolderOpen, Menu, X, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const menuItems = [
   { id: 'contentinfo', label: 'Home', icon: <Home className="w-4 h-4" /> },
   { id: 'about', label: 'About', icon: <Layers className="w-4 h-4" /> },
   { id: 'skills', label: 'Skills', icon: <Code className="w-4 h-4" /> },
-  { id: 'experiences', label: 'Projects', icon: <Briefcase className="w-4 h-4" /> },
+  { id: 'experience', label: 'Experience', icon: <Briefcase className="w-4 h-4" /> },
+  { id: 'experiences', label: 'Projects', icon: <FolderOpen className="w-4 h-4" /> },
 ];
 
 export default function Navbar() {
