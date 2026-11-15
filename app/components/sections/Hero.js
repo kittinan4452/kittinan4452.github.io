@@ -70,9 +70,10 @@ export default function Hero() {
           className="font-mono text-sm leading-relaxed max-w-md mb-10 opacity-0 animate-text-reveal"
           style={{ animationDelay: '0.95s', color: 'var(--text-3)' }}
         >
-          Recent graduate from{' '}
-          <span className="text-red-500">Khon Kaen University</span>, passionate about
-          building software and constantly learning new technologies.
+          Computer Engineering graduate from{' '}
+          <span className="text-red-500">Khon Kaen University</span>, turning ideas into
+          working software, from web apps to IoT systems, and growing into networks and
+          servers with every build.
         </p>
 
         {/* CTA row */}
