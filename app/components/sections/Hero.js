@@ -76,6 +76,7 @@ export default function Hero() {
           servers with every build.
         </p>
 
+
         {/* CTA row */}
         <div
           className="flex flex-wrap justify-center gap-3 opacity-0 animate-text-reveal"
